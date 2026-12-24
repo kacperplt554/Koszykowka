@@ -41,3 +41,4 @@ input:not([type]){font:15px Barlow;padding:7px;border:1px solid var(--line);bord
 .acts{display:flex;flex-wrap:wrap;margin-top:auto;padding-top:8px}.acts>button{flex:1;font-size:13px}
 @media(max-width:560px){main{padding:8px}.card{padding:8px}td,th{padding:4px;font-size:13px}.cards{grid-template-columns:1fr}.pl{width:calc(50% - 6px);min-width:0}}
 .desk .two{grid-template-columns:1fr 1fr}.desk .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.desk td,.desk th{padding:5px 6px;font-size:15px}
+.br{display:grid;grid-template-columns:repeat(4,minmax(96px,1fr));gap:8px;min-width:420px}.br h2{font-size:15px;text-align:center}.col{display:flex;flex-direction:column;justify-content:space-around;height:520px}.mt{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}.mt>div{display:flex;align-items:center;padding:3px 8px;font-size:13px}.mt b{margin-left:auto}.mt .win{background:var(--card);font-weight:600}.mt .mine{color:var(--acc)}
