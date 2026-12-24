@@ -231,4 +231,8 @@ ${[['pts','Punkty'],['reb','Zbiórki'],['ast','Asysty']].map(([k,n])=>`<div clas
 <div class="card x"><h2>Kariery Twoich zawodników</h2>${S.rost[S.me].map(p=>`<details><summary>${p.n} ${ov(p)}</summary><table><tr><th>Sezon<th>Klub<th>Ocena<th>M<th>PKT<th>ZB<th>AS${rows(p).map(x=>`<tr><td>${yr(x.y)}<td>${T[x.t]?.id}<td>${x.r}<td>${x.g}<td>${(x.pts/x.g).toFixed(1)}<td>${(x.reb/x.g).toFixed(1)}<td>${(x.ast/x.g).toFixed(1)}`).join('')}</table></details>`).join('')}</div>`}
 function offseason(){fin();history_();tx('Podatek',-Math.max(0,payroll()-CAP)*1.5,'Podatek od luksusu');if(S.champ==S.me)tx('Nagrody',40,'Premia za mistrzostwo');S.sum={};S.res=[];S.rost[S.me].forEach(p=>{if(R()<S.lv.train*.25)chg(p,Math.min(2,99-p.r),S.me)});S.year++;S.dev=[];S.fa?.forEach(p=>aging(p,-1));S.rost.forEach((r,t)=>{r.forEach(p=>aging(p,t));lineup(r);r.length=Math.min(r.length,11)});
 S.rost.flat().forEach(p=>{delete p.st;delete p.inj});S.fa=S.fa.slice(-8).concat(mkPlayers(Math.max(0,12-S.fa.slice(-8).length),65,75));const pool=mkPlayers(70,68,84,1);const o=T.map((_,i)=>i).sort((a,b)=>S.w[a]-S.w[b]);D=S.draft={pool,order:[...o,...o],k:0};draft()}
-menu();
+let desk=false;try{desk=localStorage.getItem('nbam_desk')=='1'}catch(e){}
+function fit(){const x=document.getElementById('app'),b=document.getElementById('vb');if(!x.style)return;x.classList.toggle('desk',desk);x.style.width=desk?'836px':'';x.style.maxWidth=desk?'none':'';x.style.zoom=desk?Math.min(1,document.documentElement.clientWidth/860):'';b.textContent=desk?'📱 Widok telefonu':'🖥 Widok jak na PC'}
+function setView(v){desk=v;try{localStorage.setItem('nbam_desk',v?'1':'0')}catch(e){}fit()}
+if(typeof addEventListener=='function')addEventListener('resize',fit);
+fit();menu();
